@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  body { background: #05050A; color: #e2e8f0; font-family: 'Inter', sans-serif; }
+}
+
+@layer components {
+  /* ── Glass card ── */
+  .glass {
+    background: rgba(2, 6, 23, 0.72);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+  .glass-hover { transition: border-color 0.25s, box-shadow 0.25s; }
+  .glass-hover:hover {
+    border-color: rgba(168,85,247,0.35);
+    box-shadow: 0 0 24px rgba(168,85,247,0.08);
+  }
+
+  /* ── Gradient text ── */
+  .text-limitless {
+    background: linear-gradient(135deg, #38BDF8 0%, #A855F7 60%, #818CF8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .text-hollow {
+    background: linear-gradient(90deg, #A855F7, #38BDF8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Neon glow helpers ── */
+  .glow-cyan   { text-shadow: 0 0 8px rgba(56,189,248,0.7),  0 0 20px rgba(56,189,248,0.4);  }
+  .glow-violet { text-shadow: 0 0 8px rgba(168,85,247,0.7),  0 0 20px rgba(168,85,247,0.4);  }
+  .glow-box-cyan   { box-shadow: 0 0 10px rgba(56,189,248,0.4),  0 0 24px rgba(56,189,248,0.15); }
+  .glow-box-violet { box-shadow: 0 0 10px rgba(168,85,247,0.4), 0 0 24px rgba(168,85,247,0.15); }
+
+  /* ── Skill / info pill ── */
+  .pill {
+    display: inline-flex; align-items: center;
+    padding: 2px 8px; border-radius: 999px;
+    font-size: 0.65rem; font-weight: 500; font-family: 'JetBrains Mono', monospace;
+    background: rgba(56,189,248,0.08);
+    border: 1px solid rgba(56,189,248,0.22);
+    color: #7dd3fc;
+    white-space: nowrap;
+  }
+  .pill-v {
+    display: inline-flex; align-items: center;
+    padding: 2px 8px; border-radius: 999px;
+    font-size: 0.65rem; font-weight: 500; font-family: 'JetBrains Mono', monospace;
+    background: rgba(168,85,247,0.08);
+    border: 1px solid rgba(168,85,247,0.22);
+    color: #c084fc;
+    white-space: nowrap;
+  }
+}
+
+/* ── Infinity ring keyframes ── */
+@keyframes ring-cw  { to { transform: rotate(360deg);  } }
+@keyframes ring-ccw { to { transform: rotate(-360deg); } }
+
+/* ── Domain burst ── */
+@keyframes burst {
+  0%   { opacity: 0; transform: scale(0.4); }
+  40%  { opacity: 1; transform: scale(1.15); }
+  100% { opacity: 0; transform: scale(1.4); }
+}
+.burst { animation: burst 0.65s ease-out forwards; }
+
+/* ── Scrollbar (profile card internal if ever needed) ── */
+.thin-scroll::-webkit-scrollbar       { width: 3px; }
+.thin-scroll::-webkit-scrollbar-track { background: transparent; }
+.thin-scroll::-webkit-scrollbar-thumb { background: #8b5cf6; border-radius: 99px; }
